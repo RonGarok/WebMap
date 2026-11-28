@@ -158570,6 +158570,42 @@
             "last_seen": 1795835391,
             "x": 2884,
             "y": -3567
+        },
+        {
+            "id": "13.55.49.39",
+            "ip": "13.55.49.39",
+            "asn": "AS16509",
+            "provider": "AS16509",
+            "hostname": "ec2-13-55-49-39.ap-southeast-2.compute.amazonaws.com",
+            "country": "unknown",
+            "ports": [
+                443
+            ],
+            "services_detected": [],
+            "os": "unknown",
+            "type_machine": "web_server",
+            "last_seen": 1795898748,
+            "x": -4487,
+            "y": 312
+        },
+        {
+            "id": "5.39.69.42",
+            "ip": "5.39.69.42",
+            "asn": "AS16276",
+            "provider": "AS16276",
+            "hostname": "ns2267578.ovh.net",
+            "country": "unknown",
+            "ports": [
+                22
+            ],
+            "services_detected": [
+                "ssh"
+            ],
+            "os": "linux",
+            "type_machine": "unknown",
+            "last_seen": 1795899001,
+            "x": -3683,
+            "y": -3777
         }
     ],
     "edges": [
@@ -189916,7 +189952,40 @@
         [
             "AS16276",
             "5.196.215.208"
+        ],
+        [
+            "AS16509",
+            "13.55.49.39"
+        ],
+        [
+            "AS16276",
+            "5.39.69.42"
         ]
     ],
-    "queue": []
+    "queue": [
+        {
+            "ip": "13.55.49.35",
+            "asn": "AS16509"
+        },
+        {
+            "ip": "13.55.49.49",
+            "asn": "AS16509"
+        },
+        {
+            "ip": "13.55.49.117",
+            "asn": "AS16509"
+        },
+        {
+            "ip": "5.39.69.247",
+            "asn": "AS16276"
+        },
+        {
+            "ip": "5.39.69.183",
+            "asn": "AS16276"
+        },
+        {
+            "ip": "5.39.69.249",
+            "asn": "AS16276"
+        }
+    ]
 }
