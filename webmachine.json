@@ -159036,6 +159036,47 @@
             "last_seen": 1796520461,
             "x": -4677,
             "y": 1576
+        },
+        {
+            "id": "5.135.107.254",
+            "ip": "5.135.107.254",
+            "asn": "AS16276",
+            "provider": "AS16276",
+            "hostname": "ibrtsrv.lionever.com",
+            "country": "unknown",
+            "ports": [
+                80,
+                3389
+            ],
+            "services_detected": [
+                "http",
+                "rdp"
+            ],
+            "os": "windows",
+            "type_machine": "windows_rdp",
+            "last_seen": 1796581892,
+            "x": 2720,
+            "y": 2785
+        },
+        {
+            "id": "5.39.24.215",
+            "ip": "5.39.24.215",
+            "asn": "AS16276",
+            "provider": "AS16276",
+            "hostname": "ip215.ip-5-39-24.eu",
+            "country": "unknown",
+            "ports": [
+                80,
+                443
+            ],
+            "services_detected": [
+                "http"
+            ],
+            "os": "unknown",
+            "type_machine": "web_server",
+            "last_seen": 1796581930,
+            "x": -1105,
+            "y": -1206
         }
     ],
     "edges": [
@@ -190474,7 +190515,28 @@
         [
             "AS16276",
             "5.196.117.74"
+        ],
+        [
+            "AS16276",
+            "5.135.107.254"
+        ],
+        [
+            "AS16276",
+            "5.39.24.215"
         ]
     ],
-    "queue": []
+    "queue": [
+        {
+            "ip": "5.39.24.213",
+            "asn": "AS16276"
+        },
+        {
+            "ip": "5.39.24.160",
+            "asn": "AS16276"
+        },
+        {
+            "ip": "5.39.24.254",
+            "asn": "AS16276"
+        }
+    ]
 }
