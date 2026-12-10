@@ -108,7 +108,7 @@ class WebMapConsole(tk.Tk):
         self.title(APP_NAME)
         self.geometry("1420x880")
         self.minsize(1080, 680)
-        self.configure(bg="#0b1018")
+        self.configure(bg="#f3f5f7")
         self.data_dir = Path.cwd()
         self.data_files = {name: self.data_dir / config[0] for name, config in DATABASES.items()}
         self.mode = "WEBMAP"
@@ -124,36 +124,36 @@ class WebMapConsole(tk.Tk):
     def _style(self):
         style = ttk.Style(self)
         style.theme_use("clam")
-        style.configure(".", font=("Segoe UI", 10), background="#111a26", foreground="#e6edf5")
-        style.configure("TFrame", background="#0b1018")
-        style.configure("Panel.TFrame", background="#111a26")
-        style.configure("TLabel", background="#0b1018", foreground="#dce6f2")
-        style.configure("Muted.TLabel", foreground="#8292a8")
+        style.configure(".", font=("Segoe UI", 10), background="#ffffff", foreground="#202832")
+        style.configure("TFrame", background="#f3f5f7")
+        style.configure("Panel.TFrame", background="#ffffff")
+        style.configure("TLabel", background="#f3f5f7", foreground="#202832")
+        style.configure("Muted.TLabel", foreground="#65717d")
         style.configure("Title.TLabel", font=("Segoe UI Semibold", 18), foreground="#f3f7fc")
-        style.configure("Metric.TLabel", font=("Segoe UI Semibold", 20), foreground="#78dce8")
-        style.configure("TButton", padding=(12, 8), background="#1c2a3b", foreground="#e6edf5", borderwidth=0)
-        style.map("TButton", background=[("active", "#29405a")])
-        style.configure("Treeview", background="#0f1722", fieldbackground="#0f1722", foreground="#dce6f2", rowheight=29, borderwidth=0)
-        style.configure("Treeview.Heading", background="#1b2a3b", foreground="#9fb4ca", font=("Segoe UI Semibold", 9), padding=8)
-        style.map("Treeview", background=[("selected", "#164c60")], foreground=[("selected", "#ffffff")])
+        style.configure("Metric.TLabel", font=("Segoe UI Semibold", 20), foreground="#356b8c")
+        style.configure("TButton", padding=(12, 8), background="#e3e8ed", foreground="#202832", borderwidth=0)
+        style.map("TButton", background=[("active", "#d2dce5")])
+        style.configure("Treeview", background="#ffffff", fieldbackground="#ffffff", foreground="#202832", rowheight=29, borderwidth=0)
+        style.configure("Treeview.Heading", background="#e3e8ed", foreground="#9fb4ca", font=("Segoe UI Semibold", 9), padding=8)
+        style.map("Treeview", background=[("selected", "#d5e4ee")], foreground=[("selected", "#ffffff")])
         style.configure("TEntry", fieldbackground="#101a27", foreground="#ffffff", insertcolor="#ffffff", padding=8)
-        style.configure("TNotebook", background="#0b1018", borderwidth=0)
+        style.configure("TNotebook", background="#f3f5f7", borderwidth=0)
         style.configure("TNotebook.Tab", background="#142131", foreground="#9eb0c4", padding=(18, 11))
-        style.map("TNotebook.Tab", background=[("selected", "#1a3545")], foreground=[("selected", "#78dce8")])
+        style.map("TNotebook.Tab", background=[("selected", "#1a3545")], foreground=[("selected", "#356b8c")])
 
     def _build(self):
-        top = tk.Frame(self, bg="#0b1018")
+        top = tk.Frame(self, bg="#f3f5f7")
         top.pack(fill="x", padx=24, pady=(20, 12))
-        tk.Label(top, text="WEBMAP", bg="#0b1018", fg="#78dce8", font=("Segoe UI Semibold", 11)).pack(anchor="w")
+        tk.Label(top, text="WEBMAP", bg="#f3f5f7", fg="#356b8c", font=("Segoe UI Semibold", 11)).pack(anchor="w")
         ttk.Label(top, text="Database Console", style="Title.TLabel").pack(anchor="w", pady=(3, 0))
-        ttk.Label(top, text="Three datasets · indexed local cache · responsive search", style="Muted.TLabel").pack(anchor="w", pady=(3, 0))
+        ttk.Label(top, text="Three fichiers JSON · recherche · inspection des données", style="Muted.TLabel").pack(anchor="w", pady=(3, 0))
 
-        self.mode_bar = tk.Frame(self, bg="#0b1018")
+        self.mode_bar = tk.Frame(self, bg="#f3f5f7")
         self.mode_bar.pack(fill="x", padx=24, pady=8)
         self.mode_buttons = {}
         for name, (_, _, subtitle) in DATABASES.items():
             btn = tk.Button(self.mode_bar, text=f"{name}   /   {subtitle}", command=lambda n=name: self._select_mode(n),
-                            bg="#172535", fg="#cbd8e6", activebackground="#1a4655", activeforeground="white",
+                            bg="#e3e8ed", fg="#cbd8e6", activebackground="#1a4655", activeforeground="white",
                             relief="flat", padx=18, pady=12, font=("Segoe UI Semibold", 9), cursor="hand2")
             btn.pack(side="left", padx=(0, 8))
             self.mode_buttons[name] = btn
@@ -202,7 +202,7 @@ class WebMapConsole(tk.Tk):
         self.table.bind("<<TreeviewSelect>>", self._show_details)
 
         ttk.Label(right, text="RECORD INSPECTOR", style="Muted.TLabel").pack(anchor="w", padx=16, pady=(18, 8))
-        self.details = tk.Text(right, bg="#0d1520", fg="#dce6f2", insertbackground="white", relief="flat",
+        self.details = tk.Text(right, bg="#f7f9fa", fg="#202832", insertbackground="white", relief="flat",
                                wrap="word", padx=14, pady=14, font=("Cascadia Code", 9))
         self.details.pack(fill="both", expand=True, padx=12, pady=(0, 12))
         self.details.insert("1.0", "Select a record to inspect its complete JSON payload.")
@@ -218,10 +218,10 @@ class WebMapConsole(tk.Tk):
         ttk.Button(bottom, text="← Previous", command=self._prev_page).pack(side="right")
 
     def _metric(self, parent, label, value):
-        box = tk.Frame(parent, bg="#111a26")
+        box = tk.Frame(parent, bg="#ffffff")
         box.pack(side="left", fill="x", expand=True, padx=18, pady=15)
-        tk.Label(box, text=label, bg="#111a26", fg="#8292a8", font=("Segoe UI Semibold", 8)).pack(anchor="w")
-        value_label = tk.Label(box, text=value, bg="#111a26", fg="#78dce8", font=("Segoe UI Semibold", 17))
+        tk.Label(box, text=label, bg="#ffffff", fg="#65717d", font=("Segoe UI Semibold", 8)).pack(anchor="w")
+        value_label = tk.Label(box, text=value, bg="#ffffff", fg="#356b8c", font=("Segoe UI Semibold", 17))
         value_label.pack(anchor="w", pady=(4, 0))
         return value_label
 
@@ -257,8 +257,8 @@ class WebMapConsole(tk.Tk):
         self.loading = True
         self.status_var.set("Indexing dataset in background…")
         for name, btn in self.mode_buttons.items():
-            btn.configure(bg="#174354" if name == self.mode else "#172535",
-                          fg="#78dce8" if name == self.mode else "#cbd8e6")
+            btn.configure(bg="#174354" if name == self.mode else "#e3e8ed",
+                          fg="#356b8c" if name == self.mode else "#cbd8e6")
         selected_mode = self.mode
         filename, array_key, _ = DATABASES[selected_mode]
         path = self.data_files[selected_mode]
