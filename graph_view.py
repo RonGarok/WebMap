@@ -185,6 +185,8 @@ class GraphWindow(tk.Toplevel):
                 nodes = []
                 key_to_node = {}
                 for index, item in enumerate(iter_json_items(path, node_array)):
+                    if index and index % 2000 == 0:
+                        self.events.put(("progress", generation, f"Lecture des nœuds : {index:,}"))
                     if not isinstance(item, dict):
                         continue
                     key = node_key(item, index)
@@ -199,7 +201,9 @@ class GraphWindow(tk.Toplevel):
                 edges = []
                 seen = set()
                 try:
-                    for raw_edge in iter_json_items(path, edge_array):
+                    for edge_index, raw_edge in enumerate(iter_json_items(path, edge_array)):
+                        if edge_index and edge_index % 5000 == 0:
+                            self.events.put(("progress", generation, f"Lecture des connexions : {edge_index:,}"))
                         pair = edge_pair(raw_edge)
                         if not pair:
                             continue
@@ -228,6 +232,11 @@ class GraphWindow(tk.Toplevel):
         try:
             while True:
                 event = self.events.get_nowait()
+                if event[0] == "progress":
+                    _, generation, message = event
+                    if generation == self.generation:
+                        self.status.set(message)
+                    continue
                 if event[0] != "loaded":
                     continue
                 _, generation, nodes, edges, error = event
