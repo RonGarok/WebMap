@@ -1,0 +1,2 @@
+# Optional streaming JSON parser (strongly recommended for the 87 MB+ WebMap dataset)
+ijson>=3.3.0
