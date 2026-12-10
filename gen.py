@@ -362,7 +362,7 @@ SEED_SITES = [
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (WebMapCrawler)",
     "Accept": "*/*",
-    "Connection": "close"
+    "Connection": "keep-alive"
 }
 
 logging.basicConfig(
@@ -371,6 +371,20 @@ logging.basicConfig(
     datefmt="%H:%M:%S"
 )
 log = logging.getLogger("WebMapCrawler")
+
+# Reuse TCP/TLS connections per worker instead of opening a new connection per request.
+_session_local = threading.local()
+
+def get_session():
+    session = getattr(_session_local, "session", None)
+    if session is None:
+        session = requests.Session()
+        session.headers.update(HEADERS)
+        adapter = requests.adapters.HTTPAdapter(pool_connections=16, pool_maxsize=16, max_retries=0)
+        session.mount("https://", adapter)
+        session.mount("http://", adapter)
+        _session_local.session = session
+    return session
 
 nodes = {}
 edges = []
@@ -556,7 +570,7 @@ def safe_get(url):
     # Try HTTPS first (canonical storage), then fall back to HTTP if HTTPS fails
     url = canonical_url(url)
     try:
-        r = requests.get(url, timeout=REQUEST_TIMEOUT, headers=HEADERS)
+        r = get_session().get(url, timeout=REQUEST_TIMEOUT)
         if r is not None and r.status_code < 500:
             return r
     except Exception:
@@ -568,7 +582,7 @@ def safe_get(url):
             alt = "http://" + url[len("https://"):]
         else:
             alt = url.replace("https://", "http://")
-        r2 = requests.get(alt, timeout=REQUEST_TIMEOUT, headers=HEADERS)
+        r2 = get_session().get(alt, timeout=REQUEST_TIMEOUT)
         return r2
     except Exception:
         return None
@@ -588,7 +602,7 @@ def check_favicon(url):
     try:
         url = canonical_url(url)
         ico = url.rstrip("/") + "/favicon.ico"
-        r = requests.get(ico, timeout=REQUEST_TIMEOUT, headers=HEADERS)
+        r = get_session().get(ico, timeout=REQUEST_TIMEOUT)
         return ico if r.status_code == 200 else "default"
     except:
         return "default"
