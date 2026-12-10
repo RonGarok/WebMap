@@ -174,6 +174,7 @@ class WebMapConsole(tk.Tk):
         ttk.Button(toolbar, text="Search", command=self._search).pack(side="left", padx=8)
         ttk.Button(toolbar, text="Choose data folder", command=self._choose_folder).pack(side="left")
         ttk.Button(toolbar, text="Rebuild cache", command=lambda: self._refresh(force=True)).pack(side="left", padx=(8, 0))
+        ttk.Button(toolbar, text="Open graph explorer", command=self._open_graph).pack(side="left", padx=(8, 0))
 
         body = ttk.Frame(self)
         body.pack(fill="both", expand=True, padx=24, pady=(0, 12))
@@ -222,6 +223,13 @@ class WebMapConsole(tk.Tk):
         value_label = tk.Label(box, text=value, bg="#111a26", fg="#78dce8", font=("Segoe UI Semibold", 17))
         value_label.pack(anchor="w", pady=(4, 0))
         return value_label
+
+    def _open_graph(self):
+        try:
+            from graph_view import GraphWindow
+            GraphWindow(self, self.data_dir)
+        except Exception as exc:
+            messagebox.showerror("Graph explorer", str(exc))
 
     def _select_mode(self, name):
         self.mode = name
