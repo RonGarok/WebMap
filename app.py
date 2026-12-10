@@ -244,7 +244,8 @@ class WebMapConsole(tk.Tk):
         for name, btn in self.mode_buttons.items():
             btn.configure(bg="#174354" if name == self.mode else "#172535",
                           fg="#78dce8" if name == self.mode else "#cbd8e6")
-        filename, array_key, _ = DATABASES[self.mode]
+        selected_mode = self.mode
+        filename, array_key, _ = DATABASES[selected_mode]
         path = self.data_dir / filename
         if not path.exists():
             self.loading = False
@@ -257,8 +258,8 @@ class WebMapConsole(tk.Tk):
 
         def worker():
             try:
-                count, cached = import_database(self.mode, path, array_key, lambda n: self.events.put(("progress", n)))
-                self.events.put(("loaded", count, cached, str(path)))
+                count, cached = import_database(selected_mode, path, array_key, lambda n: self.events.put(("progress", n)))
+                self.events.put(("loaded", selected_mode, count, cached, str(path)))
             except Exception as exc:
                 self.events.put(("error", str(exc)))
         threading.Thread(target=worker, daemon=True).start()
@@ -270,8 +271,11 @@ class WebMapConsole(tk.Tk):
                 if event[0] == "progress":
                     self.status_var.set(f"Importing records… {event[1]:,}")
                 elif event[0] == "loaded":
-                    _, count, cached, path = event
+                    _, loaded_mode, count, cached, path = event
                     self.loading = False
+                    if loaded_mode != self.mode:
+                        self._refresh()
+                        continue
                     self.total = count
                     self.metric_mode.configure(text=self.mode)
                     self.metric_count.configure(text=f"{count:,}")
