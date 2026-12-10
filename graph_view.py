@@ -154,6 +154,8 @@ class GraphWindow(tk.Toplevel):
             key = item.get("url")
             if key and len(by_id) < MAX_NODES:
                 by_id[str(key)] = item
+            if len(by_id) >= MAX_NODES:
+                break
 
         center = {"url": "https://webmap.ct.ws", "name": "WebMap Central", "x": 0, "y": 0}
         for item in by_id.values():
@@ -161,21 +163,31 @@ class GraphWindow(tk.Toplevel):
                 center = item
                 break
 
-        raw_edges = []
-        for edge in _records(path, "edges"):
-            if isinstance(edge, (list, tuple)) and len(edge) >= 2:
-                raw_edges.append((str(edge[0]), str(edge[1])))
-            elif isinstance(edge, dict):
-                source = edge.get("source") or edge.get("from")
-                target = edge.get("target") or edge.get("to")
-                if source and target:
-                    raw_edges.append((str(source), str(target)))
-
+        center_key = str(center.get("url"))
         if mode == "central":
             self.nodes = [center] + [n for n in by_id.values()
                                      if n.get("url") != center.get("url")]
+        else:
+            self.nodes = [n for n in by_id.values() if str(n.get("url")) != center_key]
+        keys = {str(n.get("url")) for n in self.nodes}
+        if mode == "central":
+            keys.add(center_key)
+        self.edges = []
+        for edge in _records(path, "edges"):
+            if isinstance(edge, (list, tuple)) and len(edge) >= 2:
+                source, target = str(edge[0]), str(edge[1])
+            elif isinstance(edge, dict):
+                source = str(edge.get("source") or edge.get("from") or "")
+                target = str(edge.get("target") or edge.get("to") or "")
+            else:
+                continue
+            if source in keys and target in keys and len(self.edges) < 4000:
+                if mode == "central" or (source != center_key and target != center_key):
+                    self.edges.append((source, target))
+
+        if mode == "central":
             keys = {str(n.get("url")) for n in self.nodes}
-            self.edges = [(a, b) for a, b in raw_edges if a in keys and b in keys]
+            self.edges = [(a, b) for a, b in self.edges if a in keys and b in keys]
             center_key = str(center.get("url"))
             connected = {x for edge in self.edges for x in edge}
             for key in keys:
@@ -187,10 +199,6 @@ class GraphWindow(tk.Toplevel):
             )
         else:
             center_key = str(center.get("url"))
-            self.nodes = [n for n in by_id.values() if str(n.get("url")) != center_key]
-            keys = {str(n.get("url")) for n in self.nodes}
-            self.edges = [(a, b) for a, b in raw_edges
-                          if a in keys and b in keys and a != center_key and b != center_key]
             self.description.configure(
                 text="WebMap Links : uniquement les relations enregistrées entre sites ; "
                      "le nœud central et ses connexions sont exclus."
@@ -257,31 +265,31 @@ class GraphWindow(tk.Toplevel):
                 self.positions[str(node.get("url"))] = (cx + math.cos(angle) * radius,
                                                         cy + math.sin(angle) * radius)
         else:
-            for i, node in enumerate(self.nodes):
-                key = str(node.get("_graph_id") or node.get("url") or node.get("id"))
-                if self.mode == "machines" and node.get("_hub"):
-                    asns = sorted({str(n.get("asn") or n.get("provider") or "ASN unknown")
-                                   for n in self.nodes if not n.get("_hub")})
-                    index = asns.index(str(node.get("asn"))) if str(node.get("asn")) in asns else 0
-                    angle = 2 * math.pi * index / max(1, len(asns))
+            if self.mode == "machines":
+                hubs = [n for n in self.nodes if n.get("_hub")]
+                machines = [n for n in self.nodes if not n.get("_hub")]
+                for i, hub in enumerate(hubs):
+                    angle = 2 * math.pi * i / max(1, len(hubs)) - math.pi / 2
                     radius = min(width, height) * 0.27
-                    self.positions[key] = (cx + math.cos(angle) * radius,
-                                           cy + math.sin(angle) * radius)
-                elif self.mode == "machines":
+                    self.positions[self._node_key(hub)] = (
+                        cx + math.cos(angle) * radius, cy + math.sin(angle) * radius
+                    )
+                for i, node in enumerate(machines):
                     asn = str(node.get("asn") or node.get("provider") or "ASN unknown")
-                    hubs = [n for n in self.nodes if n.get("_hub") and n.get("asn") == asn]
-                    if hubs:
-                        hub_key = str(hubs[0]["_graph_id"])
-                        hx, hy = self.positions.get(hub_key, (cx, cy))
-                    else:
-                        hx, hy = cx, cy
+                    hub = next((h for h in hubs if str(h.get("asn")) == asn), None)
+                    hub_pos = self.positions.get(self._node_key(hub), (cx, cy)) if hub else (cx, cy)
                     angle = (i * 2.399963) % (2 * math.pi)
-                    self.positions[key] = (hx + math.cos(angle) * 75, hy + math.sin(angle) * 75)
-                else:
+                    self.positions[self._node_key(node)] = (
+                        hub_pos[0] + math.cos(angle) * 78,
+                        hub_pos[1] + math.sin(angle) * 78
+                    )
+            else:
+                for i, node in enumerate(self.nodes):
                     angle = (2 * math.pi * i / max(1, len(self.nodes))) - math.pi / 2
                     radius = min(width, height) * 0.39
-                    self.positions[key] = (cx + math.cos(angle) * radius,
-                                           cy + math.sin(angle) * radius)
+                    self.positions[self._node_key(node)] = (
+                        cx + math.cos(angle) * radius, cy + math.sin(angle) * radius
+                    )
 
     def _node_key(self, node):
         return str(node.get("_graph_id") or node.get("url") or node.get("id"))
