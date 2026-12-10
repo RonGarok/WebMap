@@ -110,6 +110,7 @@ class WebMapConsole(tk.Tk):
         self.minsize(1080, 680)
         self.configure(bg="#0b1018")
         self.data_dir = Path.cwd()
+        self.data_files = {name: self.data_dir / config[0] for name, config in DATABASES.items()}
         self.mode = "WEBMAP"
         self.page = 0
         self.total = 0
@@ -172,7 +173,7 @@ class WebMapConsole(tk.Tk):
         search.insert(0, "Search URL, host, IP, game, service…")
         search.bind("<Return>", lambda _e: self._search())
         ttk.Button(toolbar, text="Search", command=self._search).pack(side="left", padx=8)
-        ttk.Button(toolbar, text="Choose data folder", command=self._choose_folder).pack(side="left")
+        ttk.Button(toolbar, text="Choose JSON file", command=self._choose_json).pack(side="left")
         ttk.Button(toolbar, text="Rebuild cache", command=lambda: self._refresh(force=True)).pack(side="left", padx=(8, 0))
         ttk.Button(toolbar, text="Open graph explorer", command=self._open_graph).pack(side="left", padx=(8, 0))
 
@@ -227,7 +228,7 @@ class WebMapConsole(tk.Tk):
     def _open_graph(self):
         try:
             from graph_view import GraphWindow
-            GraphWindow(self, self.data_dir)
+            GraphWindow(self, self.data_files)
         except Exception as exc:
             messagebox.showerror("Graph explorer", str(exc))
 
@@ -237,10 +238,16 @@ class WebMapConsole(tk.Tk):
         self.search_var.set("")
         self._refresh()
 
-    def _choose_folder(self):
-        chosen = filedialog.askdirectory(initialdir=self.data_dir, title="Folder containing WebMap JSON databases")
+    def _choose_json(self):
+        filename = DATABASES[self.mode][0]
+        chosen = filedialog.askopenfilename(
+            initialdir=self.data_files[self.mode].parent,
+            title=f"Select {self.mode} JSON file",
+            filetypes=[("JSON files", "*.json"), ("All files", "*.*")]
+        )
         if chosen:
-            self.data_dir = Path(chosen)
+            self.data_files[self.mode] = Path(chosen)
+            self.data_dir = Path(chosen).parent
             self.page = 0
             self._refresh(force=True)
 
@@ -254,7 +261,7 @@ class WebMapConsole(tk.Tk):
                           fg="#78dce8" if name == self.mode else "#cbd8e6")
         selected_mode = self.mode
         filename, array_key, _ = DATABASES[selected_mode]
-        path = self.data_dir / filename
+        path = self.data_files[selected_mode]
         if not path.exists():
             self.loading = False
             self.metric_mode.configure(text=self.mode)
