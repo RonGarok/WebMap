@@ -32,7 +32,7 @@ def connect_db():
         PRIMARY KEY(database_name, record_id)
     )""")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_records_search ON records(database_name, search_text)")
-    conn.execute("CREATE TABLE IF NOT EXISTS imports (
+    conn.execute("""CREATE TABLE IF NOT EXISTS imports (
         database_name TEXT PRIMARY KEY, source_path TEXT NOT NULL,
         source_size INTEGER NOT NULL, source_mtime REAL NOT NULL,
         record_count INTEGER NOT NULL, imported_at TEXT DEFAULT CURRENT_TIMESTAMP
@@ -236,7 +236,7 @@ class WebMapConsole(tk.Tk):
         self.page = 0
         self.search_var.set("")
         self._refresh()
-    
+
     def _choose_folder(self):
         chosen = filedialog.askdirectory(initialdir=self.data_dir, title="Folder containing WebMap JSON databases")
         if chosen:
