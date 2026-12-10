@@ -73,11 +73,12 @@ class GraphWindow(tk.Toplevel):
         self.minsize(850, 560)
         self.configure(bg=BG)
 
-        self.data_dir = Path(data_dir)
-        self.paths = {
-            name: self.data_dir / config[0]
-            for name, config in DATASETS.items()
-        }
+        if isinstance(data_dir, dict):
+            self.paths = {name: Path(data_dir[name]) for name in DATASETS if name in data_dir}
+            self.data_dir = next(iter(self.paths.values())).parent if self.paths else Path.cwd()
+        else:
+            self.data_dir = Path(data_dir)
+            self.paths = {name: self.data_dir / config[0] for name, config in DATASETS.items()}
         self.mode = "WEBMAP"
         self.nodes = []
         self.edges = []
