@@ -63,7 +63,7 @@ def iter_json_records(path: Path, array_key: str):
     yield from records
 
 
-def import_database(name: str, path: Path, array_key: str, progress):
+def import_database(name: str, path: Path, array_key: str, progress, force=False):
     stat = path.stat()
     conn = connect_db()
     try:
@@ -71,7 +71,7 @@ def import_database(name: str, path: Path, array_key: str, progress):
             "SELECT source_path, source_size, source_mtime, record_count FROM imports WHERE database_name=?",
             (name,),
         ).fetchone()
-        if cached and cached[:3] == (str(path.resolve()), stat.st_size, stat.st_mtime):
+        if not force and cached and cached[:3] == (str(path.resolve()), stat.st_size, stat.st_mtime):
             return cached[3], True
 
         conn.execute("DELETE FROM records WHERE database_name=?", (name,))
@@ -258,7 +258,7 @@ class WebMapConsole(tk.Tk):
 
         def worker():
             try:
-                count, cached = import_database(selected_mode, path, array_key, lambda n: self.events.put(("progress", n)))
+                count, cached = import_database(selected_mode, path, array_key, lambda n: self.events.put(("progress", n)), force=force)
                 self.events.put(("loaded", selected_mode, count, cached, str(path)))
             except Exception as exc:
                 self.events.put(("error", str(exc)))
