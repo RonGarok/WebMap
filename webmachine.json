@@ -161694,6 +161694,43 @@
             "last_seen": 1797619054,
             "x": -2799,
             "y": -3807
+        },
+        {
+            "id": "13.87.106.36",
+            "ip": "13.87.106.36",
+            "asn": "AS8075",
+            "provider": "AS8075",
+            "hostname": "",
+            "country": "unknown",
+            "ports": [
+                443
+            ],
+            "services_detected": [],
+            "os": "unknown",
+            "type_machine": "web_server",
+            "last_seen": 1797645261,
+            "x": -233,
+            "y": 4038
+        },
+        {
+            "id": "3.77.116.41",
+            "ip": "3.77.116.41",
+            "asn": "AS16509",
+            "provider": "AS16509",
+            "hostname": "ec2-3-77-116-41.eu-central-1.compute.amazonaws.com",
+            "country": "unknown",
+            "ports": [
+                80,
+                443
+            ],
+            "services_detected": [
+                "http"
+            ],
+            "os": "unknown",
+            "type_machine": "web_server",
+            "last_seen": 1797645530,
+            "x": 2373,
+            "y": 1497
         }
     ],
     "edges": [
@@ -193652,7 +193689,40 @@
         [
             "AS16276",
             "5.135.138.179"
+        ],
+        [
+            "AS8075",
+            "13.87.106.36"
+        ],
+        [
+            "AS16509",
+            "3.77.116.41"
         ]
     ],
-    "queue": []
+    "queue": [
+        {
+            "ip": "13.87.106.114",
+            "asn": "AS8075"
+        },
+        {
+            "ip": "13.87.106.15",
+            "asn": "AS8075"
+        },
+        {
+            "ip": "13.87.106.123",
+            "asn": "AS8075"
+        },
+        {
+            "ip": "3.77.116.54",
+            "asn": "AS16509"
+        },
+        {
+            "ip": "3.77.116.158",
+            "asn": "AS16509"
+        },
+        {
+            "ip": "3.77.116.37",
+            "asn": "AS16509"
+        }
+    ]
 }
