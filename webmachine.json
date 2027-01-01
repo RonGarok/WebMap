@@ -164387,6 +164387,87 @@
             "last_seen": 1798800082,
             "x": 3269,
             "y": -2999
+        },
+        {
+            "id": "5.39.3.77",
+            "ip": "5.39.3.77",
+            "asn": "AS16276",
+            "provider": "AS16276",
+            "hostname": "ip77.ip-5-39-3.eu",
+            "country": "unknown",
+            "ports": [
+                80,
+                3389
+            ],
+            "services_detected": [
+                "http",
+                "rdp"
+            ],
+            "os": "windows",
+            "type_machine": "windows_rdp",
+            "last_seen": 1798828953,
+            "x": 1965,
+            "y": -3559
+        },
+        {
+            "id": "5.39.3.235",
+            "ip": "5.39.3.235",
+            "asn": "AS16276",
+            "provider": "AS16276",
+            "hostname": "ip235.ip-5-39-3.eu",
+            "country": "unknown",
+            "ports": [
+                22
+            ],
+            "services_detected": [
+                "ssh"
+            ],
+            "os": "unknown",
+            "type_machine": "unknown",
+            "last_seen": 1798829016,
+            "x": 2514,
+            "y": -2775
+        },
+        {
+            "id": "5.39.3.130",
+            "ip": "5.39.3.130",
+            "asn": "AS16276",
+            "provider": "AS16276",
+            "hostname": "vps2545-dev.baraghost.com",
+            "country": "unknown",
+            "ports": [
+                80,
+                443
+            ],
+            "services_detected": [
+                "http"
+            ],
+            "os": "unknown",
+            "type_machine": "web_server",
+            "last_seen": 1798829034,
+            "x": 1845,
+            "y": 2204
+        },
+        {
+            "id": "5.39.3.188",
+            "ip": "5.39.3.188",
+            "asn": "AS16276",
+            "provider": "AS16276",
+            "hostname": "ip188.ip-5-39-3.eu",
+            "country": "unknown",
+            "ports": [
+                21,
+                3389
+            ],
+            "services_detected": [
+                "ftp",
+                "rdp"
+            ],
+            "os": "unknown",
+            "type_machine": "windows_rdp",
+            "last_seen": 1798829072,
+            "x": 42,
+            "y": -1788
         }
     ],
     "edges": [
@@ -196865,47 +196946,47 @@
         [
             "AS16276",
             "5.39.3.203"
+        ],
+        [
+            "AS16276",
+            "5.39.3.77"
+        ],
+        [
+            "AS16276",
+            "5.39.3.235"
+        ],
+        [
+            "AS16276",
+            "5.39.3.130"
+        ],
+        [
+            "AS16276",
+            "5.39.3.188"
         ]
     ],
     "queue": [
         {
-            "ip": "5.39.3.188",
+            "ip": "5.39.3.64",
             "asn": "AS16276"
         },
         {
-            "ip": "5.39.3.77",
+            "ip": "5.39.3.125",
             "asn": "AS16276"
         },
         {
-            "ip": "5.39.3.130",
+            "ip": "5.39.3.138",
             "asn": "AS16276"
         },
         {
-            "ip": "5.39.3.54",
+            "ip": "5.39.3.59",
             "asn": "AS16276"
         },
         {
-            "ip": "5.39.3.17",
+            "ip": "5.39.3.198",
             "asn": "AS16276"
         },
         {
-            "ip": "5.39.3.250",
-            "asn": "AS16276"
-        },
-        {
-            "ip": "5.39.3.110",
-            "asn": "AS16276"
-        },
-        {
-            "ip": "5.39.3.101",
-            "asn": "AS16276"
-        },
-        {
-            "ip": "5.39.3.242",
-            "asn": "AS16276"
-        },
-        {
-            "ip": "5.39.3.235",
+            "ip": "5.39.3.208",
             "asn": "AS16276"
         }
     ]
